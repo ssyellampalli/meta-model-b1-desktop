@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLP Meta Model workbook</title>
+<meta name="claude:search" content="A desktop reading edition of the NLP Meta Model practice workbook: 30 worksheets and 600 statements with answer keys, filter profiles and a reading of the speaker's state. Readers switch between an interactive practice mode, where they select words and name the pattern, and the full answer key with questions, sample dialogue and trainer notes. Forest green and copper book styling with a worksheet sidebar, search and progress.">
+<meta name="theme-color" content="#1F3B2D">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+:root{color-scheme:light dark;
+  --forest:#1F3B2D; --copper:#B5653A; --sage:#5B8A72; --burg:#7D2E3E; --mist:#C8D6CC;
+  --head:light-dark(#1F3B2D,#CFE3D6); --copperText:light-dark(#8E4A26,#EBAA84); --copperTint:light-dark(#F6E7DC,#3A2619);
+  --sageText:light-dark(#35594A,#9CC7B1); --sageTint:light-dark(#E4EEE8,#1F3329); --burgText:light-dark(#7D2E3E,#E8A0AE); --burgTint:light-dark(#F2E2E5,#3A1E24);
+  --stone:light-dark(#5F625C,#A9AFA6); --ink:light-dark(#262A27,#E9ECE6); --linen:light-dark(#F7F5EF,#121A15); --rule:light-dark(#DCD8CB,#33433A);
+  --white:light-dark(#FFFFFF,#1B261F); --pick:light-dark(#EEF3EF,#25382D);
+  --serif:'Palatino Linotype',Palatino,'Book Antiqua','TeX Gyre Pagella',Georgia,serif;
+  --sans:Calibri,Carlito,'Segoe UI',system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--linen);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--copperText)}a:hover{color:var(--head)}
+h1,h2,h3,h4{margin:0}
+.serif{font-family:var(--serif)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+main:focus,main:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--forest);color:#fff;border-bottom:3px solid var(--copper);position:sticky;top:0;z-index:10}
+.top .in{max-width:1320px;margin:0 auto;padding:12px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+.mono{font-family:var(--serif);border:1.5px solid var(--copper);color:#E9A57F;font-style:italic;font-weight:700;letter-spacing:3px;padding:2px 10px;font-size:18px}
+.brand .a{font-size:13px;letter-spacing:1.5px;font-weight:700;line-height:1.25}
+.brand .s{font-size:12px;letter-spacing:2px;color:#E9A57F;line-height:1.25}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 20px;flex:1}
+.top nav a{color:#C8D6CC;text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a[aria-current=page]{color:#fff;border-bottom-color:var(--copper)}
+.top nav a:hover{color:#fff}
+.search{display:flex;align-items:center;gap:8px;background:#2C4B3B;border-radius:8px;padding:6px 12px;min-width:240px}
+.search input{background:transparent;border:0;color:#fff;font:inherit;font-size:16px;width:100%;padding:4px 0}
+.search input::placeholder{color:#B9C9BE}
+@media (max-width:899px){.top{position:static}.top .in{padding:12px 16px;gap:10px}.top nav{flex:1 1 100%;order:3;gap:4px 16px}.search{flex:1 1 100%;order:2;min-width:0}main{order:-1}}
+.search input:focus{outline:none}.search:focus-within{outline:2px solid #E9A57F}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#home"><span class="mono" aria-hidden="true">SSY</span><span><span class="a" style="display:block">DR. SIVA SANKAR YELLAMPALLI</span><span class="s" style="display:block">NLP PRACTITIONER SERIES</span></span></a>
+    <nav aria-label="Sections">
+      <a href="#home" data-nav="home">Meta Model workbook</a>
+      <a href="#guide-filters" data-nav="guide-filters">Filter cards</a>
+      <a href="#guide-patterns" data-nav="guide-patterns">Pattern reference</a>
+      <a href="#guide-how" data-nav="guide-how">How to use</a>
+    </nav>
+    <label class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8D6CC" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search statements</span><input id="q" type="search" placeholder="Search 600 statements" autocomplete="off"></label>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1320px;margin:0 auto;padding:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+aside.side{flex:1 1 260px;max-width:300px;display:flex;flex-direction:column;gap:18px}
+@media (min-width:900px){aside.side{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow:auto;padding-right:4px}}
+@media (max-width:899px){aside.side{max-width:none}}
+.lab{font-size:12px;letter-spacing:2px;color:var(--stone);font-weight:700;text-transform:uppercase}
+.bar{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--copper);border-radius:3px}
+.wsnav{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:6px}
+.wsnav .g{font-size:11px;letter-spacing:1.6px;color:var(--stone);font-weight:700;text-transform:uppercase;padding:10px 10px 4px}
+.wsnav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.wsnav a b{font-family:var(--serif);color:var(--copperText);min-width:20px}
+.wsnav a span{flex:1}.wsnav a em{font-style:normal;font-size:12px;color:var(--stone)}
+.wsnav a:hover{background:var(--linen)}
+.wsnav a[aria-current=page]{background:var(--forest);color:#fff}.wsnav a[aria-current=page] b{color:#E9A57F}.wsnav a[aria-current=page] em{color:#C8D6CC}
+.key3{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.key3 div{display:flex;gap:10px;align-items:center}.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+main{flex:999 1 600px;min-width:0;max-width:900px;display:flex;flex-direction:column;gap:22px}
+.card{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:26px 30px}
+@media (max-width:600px){.wrap{padding:16px}.card{padding:18px}}
+</style>
+<div class="wrap">
+  <aside class="side" id="side" aria-label="Worksheets"></aside>
+  <main id="view" tabindex="-1"><p class="lab" style="padding:40px 0">Loading the workbook…</p></main>
+</div>
+
+<style>
+.crumbrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.crumb{font-size:14px;color:var(--stone)}.crumb a{color:var(--stone)}
+.seg{display:flex;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:3px}
+.seg button{border:0;border-radius:6px;padding:8px 18px;min-height:40px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.ctx{font-size:12px;letter-spacing:2.5px;color:var(--copperText);font-weight:700;text-transform:uppercase}
+.quote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;line-height:1.25;color:var(--head);margin:8px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-size:13px;border-radius:999px;padding:3px 12px;font-weight:700}
+.pill.D{background:var(--sageTint);color:var(--sageText)}.pill.G{background:var(--copperTint);color:var(--copperText)}.pill.X{background:var(--burgTint);color:var(--burgText)}
+.prof{background:var(--white);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.counts>div{padding:16px 20px;border-top:5px solid var(--rule)}
+.counts .k{font-size:12px;letter-spacing:1.4px;font-weight:700}
+.counts .n{font-family:var(--serif);font-size:32px;color:var(--head);line-height:1.2}
+.counts .major{color:#fff;border-top-color:transparent}
+.counts .major .k{color:#fff}.counts .major .v{font-family:var(--serif);font-size:22px;line-height:1.25}.counts .major .l{font-size:13px}
+@media (max-width:640px){.counts{grid-template-columns:repeat(3,minmax(0,1fr))}.counts .major{grid-column:1/-1}}
+.st{padding:24px 28px;background:var(--linen);border-top:1px solid var(--rule)}
+.st h2{font-family:var(--serif);font-size:26px;color:var(--head);margin:4px 0 8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.two>div{background:var(--white);border-radius:8px;padding:14px 16px;font-size:15px}
+.two .h{font-size:13px;font-weight:700}
+.st .way{margin:14px 0 0;font-size:16px}.st .way b{color:var(--head)}
+.st .qr{margin:10px 0 0;font-size:14px;color:var(--stone);font-style:italic}
+table.ak{width:100%;border-collapse:collapse;font-size:15px}
+table.ak th{text-align:left;color:var(--stone);font-size:12px;letter-spacing:1.4px;padding:12px 16px;text-transform:uppercase}
+table.ak td{border-top:1px solid var(--rule);padding:14px 16px;vertical-align:top}
+table.ak td:nth-child(2){min-width:170px}
+table.ak td.ph{font-family:var(--serif);font-weight:700;font-size:17px}
+table.ak ul{margin:0;padding-left:18px}
+.scroll{overflow-x:auto}
+@media(max-width:640px){table.ak thead{display:none}table.ak tr{display:grid;padding:10px 0;border-top:1px solid var(--rule)}table.ak td{border:0;padding:3px 16px}}
+.dlg{display:flex;flex-direction:column;gap:10px}
+.b{max-width:78%;padding:10px 16px}
+.b.c{align-self:flex-start;background:var(--forest);color:#fff;border-radius:14px 14px 14px 4px}
+.b.s{align-self:flex-end;background:var(--copperTint);border-radius:14px 14px 4px 14px;font-style:italic}
+.note{border-radius:10px;padding:14px 18px}
+.note.r{background:var(--sageTint)}.note.o{background:var(--white);border:1px solid var(--copper)}.note.t{background:var(--white);border:1px solid var(--rule)}
+.note b{color:var(--head)}.note.o b{color:var(--copperText)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;border:0;padding:10px 20px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--copper);color:#fff}.btn.dark{background:var(--forest);color:#fff}
+.btn.ghost{background:var(--white);border:1px solid var(--rule);color:var(--ink);font-weight:400}
+.btn:disabled{opacity:.45;cursor:default}
+.pn .btn{flex:0 1 auto}
+</style>
+
+<style>
+/* practice (shared with the phone app) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{position:relative;border:1px solid var(--rule);background:var(--white);border-radius:10px;padding:8px 14px;min-height:44px;font-size:18px;line-height:1.3}
+.chip:hover:not([disabled]){border-color:var(--stone)}
+.chip.sel{border:2px solid var(--head);background:var(--pick);font-weight:700;padding:7px 13px;box-shadow:0 2px 0 var(--copper)}
+.chip.ok-D{background:var(--sageTint);border:2px solid var(--sage);font-weight:700;padding:7px 13px}
+.chip.ok-G{background:var(--copperTint);border:2px solid var(--copper);font-weight:700;padding:7px 13px}
+.chip.ok-X{background:var(--burgTint);border:2px solid var(--burg);font-weight:700;padding:7px 13px}
+.chip.shown{border-style:dotted}.chip.miss{border:2px dashed var(--stone);padding:7px 13px}
+.chip.extra{text-decoration:line-through;color:var(--stone);background:var(--linen)}
+.chip:disabled{cursor:default;color:inherit}
+.chip .more{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--copper);color:#fff;font-size:14px;line-height:20px;text-align:center;font-weight:700}
+.selbar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.selbar .wholebtn{flex:0 1 220px}
+.wholebtn[aria-pressed="true"]{border:2px solid var(--head);background:var(--pick);font-weight:700}
+.wholebadge{margin-top:10px;border-radius:10px;padding:8px 12px;font-size:15px}
+.wholebadge.D{background:var(--sageTint)}.wholebadge.G{background:var(--copperTint)}.wholebadge.X{background:var(--burgTint)}
+#nameBtn{width:auto!important}
+.fb2{margin-top:16px;border-radius:12px;padding:14px 18px;font-size:16px}
+.fb2 p{margin:6px 0 0}.fb2 .fbh{font-weight:700;font-size:17px}
+.fb2.good{background:var(--sageTint)}.fb2.good .fbh{color:var(--sageText)}
+.fb2.bad{background:var(--burgTint)}.fb2.bad .fbh{color:var(--burgText)}
+.fb2.info{background:var(--linen)}.fb2 .def{color:var(--stone)}
+.tally{margin-top:14px;font-size:15px;color:var(--stone)}.tally b{color:var(--head);font-size:18px}
+#finish{width:auto!important}
+.score{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--linen)}
+.score .big{font-family:var(--serif);font-size:30px;color:var(--head);font-weight:700;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--stone);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.label{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--stone);text-transform:uppercase}
+.small{font-size:15px}.muted{color:var(--stone)}
+.find{border-top:1px solid var(--rule);padding:12px 0 4px}.find:first-child{border-top:0}
+.find .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.find .ph{font-family:var(--serif);font-weight:700;font-size:18px}
+.tag{font-size:12px;color:var(--stone)}.tag.got{color:var(--sageText);font-weight:700}
+.qs{margin:6px 0 0;padding-left:18px;font-size:15px}.why{font-size:15px;color:var(--stone);margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--rule);background:var(--white);border-radius:12px;padding:12px 14px;min-height:52px}
+.opt .sw{width:16px;height:16px;border-radius:4px}
+.opt.right{border:2px solid var(--sage);background:var(--sageTint);font-weight:700}.opt.wrong{border:2px solid var(--burg);background:var(--burgTint)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.meter div{background:var(--linen);border-radius:10px;padding:8px 12px;border-top:4px solid var(--rule)}
+.meter .n{font-family:var(--serif);font-size:26px;color:var(--head);line-height:1.1}.meter .k{font-size:11px;letter-spacing:1.2px;font-weight:700}
+.fb{margin-top:12px;border-radius:12px;padding:12px 16px;font-size:15px}.fb.good{background:var(--sageTint)}.fb.bad{background:var(--burgTint)}
+.state h3{font-family:var(--serif);font-size:24px;color:var(--head);margin:4px 0 8px}
+.kv{margin-top:10px;font-size:15px}.kv b{color:var(--head)}.kv.pt{background:var(--linen);border-radius:10px;padding:10px 12px}
+details.card{padding:0 30px}
+details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:58px;font-weight:700;color:var(--head);cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';font-size:24px;color:var(--copper);font-weight:400}details[open] summary::after{content:'–'}
+details .in{padding-bottom:20px;display:flex;flex-direction:column;gap:10px}
+/* pattern picker */
+.sheet{position:fixed;inset:0;z-index:30;display:none}.sheet.open{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,30,24,.5);border:0;width:100%}
+.sheet .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:90vh;overflow:auto;background:var(--linen);border-radius:16px;padding:18px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.grab{display:none}
+.pgh{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;margin:14px 0 6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.pbtn{text-align:left;border:1px solid var(--rule);background:var(--white);border-radius:12px;padding:10px 12px;min-height:56px;display:flex;flex-direction:column;gap:2px}
+.pbtn:hover{border-color:var(--stone)}
+.pbtn b{font-size:15px;line-height:1.25}.pbtn span{font-size:12px;color:var(--stone);line-height:1.3}
+.pbtn.pD{border-left:4px solid var(--sage)}.pbtn.pG{border-left:4px solid var(--copper)}.pbtn.pX{border-left:4px solid var(--burg)}
+</style>
+
+<style>
+/* home, worksheet and guide pages */
+.cover{background:var(--forest);color:#fff;border-radius:14px;padding:40px 44px;display:grid;gap:10px}
+.cover .ey{font-size:12px;letter-spacing:2.5px;color:#E9A57F;font-weight:700}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1.05}
+.cover h1 b{color:#E9A57F;font-weight:700}
+.cover p{margin:0;color:#DDE6DF;max-width:60ch}
+.cover .stats{font-weight:700;font-size:15px;margin-top:6px}
+.fbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px;margin-top:10px}
+.fbar span{padding:8px 0;text-align:center;font-size:12px;letter-spacing:2px;font-weight:700}
+.cover .by{margin-top:18px;border-top:1px solid #3C5A49;padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.cover .by b{font-family:var(--serif);font-size:20px}.cover .by span{color:#E9A57F;font-size:12px;letter-spacing:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tile{display:block;background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--copper)}
+.tile .n{font-family:var(--serif);color:var(--copperText);font-weight:700;font-size:22px}
+.tile b{display:block;font-size:17px;line-height:1.3}.tile span{font-size:14px;color:var(--stone)}
+.wshead{display:flex;gap:20px;align-items:center}
+.wshead .badge{background:var(--copper);color:#fff;font-family:var(--serif);font-weight:700;font-size:28px;width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.wshead h1{font-family:var(--serif);font-size:34px;color:var(--head);line-height:1.15;font-weight:700}
+.instr{border-left:4px solid var(--copper);background:var(--linen);padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px;font-size:16px}
+.srow{display:flex;gap:14px;align-items:baseline;padding:12px 4px;border-top:1px solid var(--rule)}
+.srow:first-child{border-top:0}
+.srow .n{font-family:var(--serif);font-weight:700;color:var(--copperText);width:28px;flex:none;text-align:right}
+.srow .t{flex:1}.srow .t a{color:var(--ink);text-decoration:none}.srow .t a:hover{color:var(--copperText);text-decoration:underline}
+.srow .c{font-size:12px;color:var(--stone);letter-spacing:1px;text-transform:uppercase}
+.srow .act{display:flex;gap:12px;font-size:14px;flex:none}
+.done{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.done.ok{background:var(--sageTint);color:var(--sageText)}.done.part{background:var(--copperTint);color:var(--copperText)}
+.notes h3{font-family:var(--serif);font-size:20px;color:var(--head);margin:6px 0 8px}
+.notes ul{margin:0 0 14px;padding-left:20px}.notes li{margin:6px 0}
+.across{font-size:15px;color:var(--stone);margin-top:12px}
+.guide h2{font-family:var(--serif);font-size:34px;color:var(--head);font-weight:700;line-height:1.15;margin-bottom:10px}
+.guide h3{font-family:var(--serif);font-size:21px;color:var(--head);margin:22px 0 8px;padding-left:12px;border-left:4px solid var(--copper)}
+.guide h4{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.guide p{margin:0 0 12px}
+.guide .tw{overflow-x:auto;margin:6px 0 16px}
+.guide table{width:100%;border-collapse:collapse;font-size:15px;background:var(--white)}
+.guide th{background:var(--forest);color:#fff;text-align:left;padding:10px 12px;font-size:13px;letter-spacing:1px}
+.guide td{border-top:1px solid var(--rule);padding:10px 12px;vertical-align:top}
+.guide td p,.guide th p{margin:0}
+.guide .fcard{background:var(--white);border:1px solid var(--rule);border-top:6px solid var(--stone);border-radius:12px;padding:20px 24px;margin:14px 0}
+.guide .fcard.D{border-top-color:var(--sage)}.guide .fcard.G{border-top-color:var(--copper)}.guide .fcard.X{border-top-color:var(--burg)}
+.guide .fcard.D h4{color:var(--sageText)}.guide .fcard.G h4{color:var(--copperText)}.guide .fcard.X h4{color:var(--burgText)}
+.guide .fcard p.pt{padding-left:18px;position:relative;margin:0 0 6px}
+.guide .fcard p.pt::before{content:'';position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--copper)}
+.guide .care{background:var(--copperTint);border-radius:10px;padding:12px 16px;margin:12px 0}
+.guide .care p{margin:0}
+.guide .rule{padding-left:18px;position:relative}.guide .rule::before{content:'›';position:absolute;left:2px;color:var(--copper);font-weight:700}
+.guide .step .num{display:inline-block;width:32px;font-family:var(--serif);color:var(--copperText)}
+.gnav{display:flex;flex-wrap:wrap;gap:8px}
+.gnav a{border:1px solid var(--rule);background:var(--white);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
+.gnav a[aria-current=page]{background:var(--forest);color:#fff;border-color:var(--forest)}
+footer.sig{border-top:1px solid var(--rule);background:var(--white);margin-top:20px}
+footer.sig div{max-width:1320px;margin:0 auto;padding:16px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--stone)}
+mark{background:var(--copperTint);color:inherit;padding:0 2px;border-radius:3px}
+</style>
+<footer class="sig"><div><span><b class="serif" style="color:var(--copperText);font-style:italic">SSY</b> &nbsp;Dr. Siva Sankar Yellampalli · NLP Practitioner Series</span><span>NLP Meta Model · Practice workbook · State-profile edition</span></div></footer>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button class="bg" id="sheetBg" aria-label="Close"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheetPanel"></div>
+</div>
+
+<script>
+{
+'use strict';
+var D=[], BOOK={ws:[],front:''}, byWs={}, cur=null, route='home';
+var TITLES=[], GROUPS=[[1,12,'One pattern at a time'],[13,17,'Patterns by filter and confused pairs'],[18,27,'All patterns in context'],[28,30,'Advanced and assessment']];
+var FILTER={"Unspecified Noun":"D","Unspecified Verb":"D","Comparison":"D","Judgement":"D","Nominalisation":"D","Universal Quantifier":"G","Modal Operator of Possibility":"G","Modal Operator of Necessity":"G","Mind Reading":"X","Cause and Effect":"X","Complex Equivalence":"X","Presupposition":"X"};
+var FNAME={D:'Deletion',G:'Generalisation',X:'Distortion'}, FCOL={D:'#5B8A72',G:'#B5653A',X:'#7D2E3E'};
+function fOf(p){ for (var k in FILTER){ if (p.replace(/\s+/g,' ').indexOf(k)===0) return FILTER[k]; } return 'D'; }
+function majorKey(m){ return m.indexOf('Blended')===0 ? 'B' : ({Deletion:'D',Generalisation:'G',Distortion:'X'})[m]; }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+var KEY='ssy-mm-desktop-v1', S={done:{},last:0,mode:'practice'};
+try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); S.done=o.done||{}; S.last=o.last||0; S.mode=o.mode||'practice'; } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} sidebar(); }
+function doneIn(ws){ return (byWs[ws]||[]).filter(function(s){return S.done[s.i];}).length; }
+function totalDone(){ return Object.keys(S.done).length; }
+
+var view=document.getElementById('view'), side=document.getElementById('side');
+var foot=document.createElement('div');
+var sheetEl=document.getElementById('sheet'), panel=document.getElementById('sheetPanel'), lastFocus=null;
+function closeSheet(){ sheetEl.classList.remove('open'); sheetEl.setAttribute('aria-hidden','true'); if(lastFocus&&lastFocus.isConnected&&lastFocus.focus) lastFocus.focus(); }
+document.getElementById('sheetBg').onclick=closeSheet;
+sheetEl.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+
+// ---------- sidebar
+function sidebar(){
+  if(!D.length) return;
+  var n=totalDone(), curWs=cur?cur.s.ws:(route.indexOf('ws-')===0?+route.slice(3):0);
+  var h='<div><div class="lab">Your progress</div><div class="small" style="margin:4px 0 8px">'+n+' of 600 statements practised</div><div class="bar"><i style="width:'+(n/6)+'%"></i></div></div>'+
+    '<nav class="wsnav" aria-label="Worksheets">';
+  GROUPS.forEach(function(g){
+    h+='<div class="g">'+esc(g[2])+'</div>';
+    for(var w=g[0]; w<=g[1]; w++){ var d=doneIn(w);
+      h+='<a href="#ws-'+w+'"'+(w===curWs?' aria-current="page"':'')+'><b>'+w+'</b><span>'+esc(TITLES[w-1])+'</span><em>'+(d?d+'/20':'')+'</em></a>'; }
+  });
+  h+='</nav><div class="key3"><div class="lab" style="margin-bottom:2px">The three filters</div>'+
+     '<div><span class="sw" style="background:#5B8A72"></span>Deletion · the blank spots</div>'+
+     '<div><span class="sw" style="background:#B5653A"></span>Generalisation · the rules</div>'+
+     '<div><span class="sw" style="background:#7D2E3E"></span>Distortion · the meanings</div></div>';
+  side.innerHTML=h;
+  var a=side.querySelector('[aria-current=page]'); if(!a) side.scrollTop=0; if(a&&a.scrollIntoView&&window.innerWidth>=900){ var r=a.getBoundingClientRect(), sr=side.getBoundingClientRect(); if(r.top<sr.top||r.bottom>sr.bottom) a.scrollIntoView({block:'center'}); }
+}
+function topNav(name){ [].forEach.call(document.querySelectorAll('.top nav a'),function(a){ if(a.dataset.nav===name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
+
+// ---------- statement header (shared by both modes)
+function topBar(s){
+  var practice=S.mode==='practice';
+  return '<div class="crumbrow"><div class="crumb"><a href="#ws-'+s.ws+'" id="wsSheet">Worksheet '+s.ws+' · '+esc(TITLES[s.ws-1])+'</a> › Statement '+s.n+' of 20</div>'+
+    '<div class="seg" role="group" aria-label="Mode"><button data-m="practice" aria-pressed="'+practice+'">Practice</button><button data-m="key" aria-pressed="'+(!practice)+'">Answer key</button></div></div>';
+}
+function bindTop(s){
+  [].forEach.call(view.querySelectorAll('.seg button'),function(b){ b.onclick=function(){ if(S.mode===b.dataset.m) return; S.mode=b.dataset.m; save(); showStatement(); var t=view.querySelector('.seg button[aria-pressed=true]'); if(t) t.focus(); }; });
+  var w=document.getElementById('wsSheet'); if(w) w.onclick=null;
+  view.appendChild(foot);
+  var p=document.getElementById('prev'), n=document.getElementById('next');
+  if(p) p.onclick=function(){ go('s'+D[s.i-1].ws+'-'+D[s.i-1].n); };
+  if(n) n.onclick=function(){ go('s'+D[s.i+1].ws+'-'+D[s.i+1].n); };
+}
+function sheet(ws){ go('ws-'+ws); }
+
+function open(i){ if(D[i]) go('s'+D[i].ws+'-'+D[i].n); }
+var PATS = [
+  ['D','Unspecified Noun','A noun or pronoun that leaves out who or what','they, people, someone, it, things, management'],
+  ['D','Unspecified Verb','A verb that leaves out how the action is done','ignore, support, undermine, communicate, handle'],
+  ['D','Comparison','A comparison with the standard left out','better, worse, more, less, too, -er, -est'],
+  ['D','Judgement','An evaluation with the judge or standard left out','good, bad, unfair, lazy, unprofessional'],
+  ['D','Nominalisation','A process frozen into a noun','failure, rejection, communication, confidence'],
+  ['G','Universal Quantifier','One experience stretched to all, always or never','always, never, everyone, nobody, all, every'],
+  ['G','Modal Operator of Possibility','A limit on what is possible','can\u2019t, cannot, unable, impossible, no way'],
+  ['G','Modal Operator of Necessity','A rule about what must or should happen','must, should, have to, need to, ought to'],
+  ['X','Mind Reading','Claiming to know what someone else thinks or feels','I know they think\u2026, deliberately, he doesn\u2019t care'],
+  ['X','Cause and Effect','One thing said to cause another, often a feeling','makes me, causes, because, so, forces me'],
+  ['X','Complex Equivalence','Two different things treated as meaning the same','X means Y, X proves Y, X shows that Y'],
+  ['X','Presupposition','Something assumed true for the sentence to make sense','why, still, anymore, again, when, even']
+];
+var PDEF = {}; PATS.forEach(function(p){ PDEF[p[1]] = {f:p[0], def:p[2], clue:p[3]}; });
+function canon(p){ for (var i=0;i<PATS.length;i++){ if (p.replace(/\s+/g,' ').indexOf(PATS[i][1])===0) return PATS[i][1]; } return p; }
+function aOrAn(w){ if (w==='Mind Reading'||w==='Cause and Effect') return ''; return /^(Uni|Use)/i.test(w) ? 'a' : /^[AEIOU]/i.test(w) ? 'an' : 'a'; }
+
+function newPractice(s){ return {s:s, res:{}, tries:{}, extra:{}, sel:{}, whole:false, finished:false, filter:null, fb:null}; }
+function isWide(r){ var n=cur.s.toks.length, c=canon(r.pattern); return !r.tok.length || ((c==='Complex Equivalence'||c==='Cause and Effect'||c==='Presupposition') && r.tok.length>=2) || r.phrase.indexOf('\u2026')>=0 || r.phrase.indexOf('...')>=0 || r.tok.length>=Math.max(3,Math.ceil(n*0.6)); }
+function selList(){ return Object.keys(cur.sel).map(Number).sort(function(a,b){return a-b;}); }
+function selLabel(ks){ var out='', prev=-2; ks.forEach(function(k){ var w=cur.s.toks[k].replace(/[\u201c\u201d".,!?;:]+$/,'').replace(/^[\u201c\u201d"]+/,''); out+= (out? (k===prev+1?' ':' \u2026 '):'')+w; prev=k; }); return out; }
+function rowsAtWord(k){ var out=[]; cur.s.rows.forEach(function(r,ri){ if (r.tok.indexOf(k)>=0) out.push(ri); }); return out; }
+function openRows(k){ return rowsAtWord(k).filter(function(ri){ return !cur.res[ri]; }); }
+function countable(){ return cur.s.rows.map(function(r,ri){ return ri; }); }
+function resolvedCount(){ return countable().filter(function(ri){ return cur.res[ri]; }).length; }
+function wordState(k){
+  var rs=rowsAtWord(k), done=rs.filter(function(ri){return cur.res[ri];});
+  if (done.length){ var r=cur.s.rows[done[0]]; return {f:fOf(r.pattern), shown: cur.res[done[0]]==='shown', open: rs.length>done.length}; }
+  if (cur.extra[k]) return {extra:true};
+  return {};
+}
+
+function renderPractice(){
+  var s=cur.s, pos=s.n;
+  var h=topBar(s);
+  var total=countable().length, got=resolvedCount();
+  h+='<section class="card" aria-labelledby="q"><div class="ctx">'+esc(s.context)+'</div>'+
+     '<h1 class="quote" id="q">\u201c'+esc(s.text)+'\u201d</h1>';
+  if (!cur.finished) h+='<p class="small muted" style="margin:10px 0 0">Step 1 \u00b7 Tap one word, or several words that go together, or choose the whole sentence. Then name the pattern.</p>';
+  h+='<div class="chips" role="group" aria-label="Words in the statement">';
+  s.toks.forEach(function(t,k){
+    var st=wordState(k), cls='chip', lab='';
+    if (st.f){ cls+=' ok-'+st.f+(st.shown?' shown':''); lab=st.shown?', answer shown':', found'; }
+    else if (st.extra) { cls+=' extra'; lab=', no pattern here'; }
+    else if (cur.finished && rowsAtWord(k).length) { cls+=' miss'; }
+    var dis = cur.finished ? ' disabled' : '';
+    var on = !cur.finished && (cur.sel[k] || cur.whole);
+    if (on) cls+=' sel';
+    h+='<button class="'+cls+'" data-k="'+k+'"'+dis+(cur.finished?'':' aria-pressed="'+(on?'true':'false')+'"')+' aria-label="'+esc(t+lab)+'">'+esc(t)+(st.open&&!cur.finished?'<span class="more" aria-hidden="true">+</span>':'')+'</button>';
+  });
+  h+='</div>';
+  var wholeRows=cur.s.rows.map(function(r,ri){return ri;}).filter(function(ri){ return !cur.s.rows[ri].tok.length && cur.res[ri]; });
+  wholeRows.forEach(function(ri){ var r=cur.s.rows[ri]; h+='<div class="wholebadge '+fOf(r.pattern)+'">Whole sentence: <b>'+esc(r.pattern)+'</b></div>'; });
+  if (!cur.finished){
+    var ks=selList(), any=ks.length||cur.whole;
+    h+='<div class="selbar"><button class="btn ghost wholebtn" id="wholeBtn" aria-pressed="'+(cur.whole?'true':'false')+'">'+(cur.whole?'\u2713 ':'')+'Whole sentence</button>'+
+       (any?'<button class="btn ghost" id="clearSel" style="flex:0 0 auto">Clear</button>':'')+'</div>';
+    if (any) h+='<button class="btn dark" id="nameBtn" style="width:100%;margin-top:10px">Name the pattern for \u201c'+esc(cur.whole?'the whole sentence':selLabel(ks))+'\u201d</button>';
+  }
+  if (cur.fb){
+    h+='<div class="fb2 '+cur.fb.kind+'" role="status" aria-live="polite"><div class="fbh">'+cur.fb.head+'</div>'+cur.fb.body+'</div>';
+  } else h+='<div role="status" aria-live="polite" class="visually-hidden"></div>';
+  if (!cur.finished){
+    h+='<div class="tally"><span><b>'+got+'</b> of '+total+' pattern'+(total===1?'':'s')+' named</span></div>'+
+       '<button class="btn '+(got===total?'dark':'ghost')+'" id="finish" style="width:100%;margin-top:10px">'+(got===total?'Go to step 2 \u203a':'Show the rest and go on')+'</button>';
+  } else {
+    var first=0, hint=0, shown=0;
+    countable().forEach(function(ri){ var v=cur.res[ri]; if(v==='first')first++; else if(v==='hint')hint++; else shown++; });
+    h+='<div class="score"><span class="big">'+first+'/'+total+'</span><span class="small">right first time'+(hint?' \u00b7 '+hint+' after a hint':'')+(shown?' \u00b7 '+shown+' shown to you':'')+
+       (Object.keys(cur.extra).length?' \u00b7 '+Object.keys(cur.extra).length+' word'+(Object.keys(cur.extra).length>1?'s':'')+' with no pattern':'')+'</span></div>';
+  }
+  h+='<div class="legend"><span><i class="sw" style="background:#5B8A72"></i>Deletion</span><span><i class="sw" style="background:#B5653A"></i>Generalisation</span><span><i class="sw" style="background:#7D2E3E"></i>Distortion</span></div>';
+  h+='</section>';
+
+  if (cur.finished){
+    h+='<section class="card"><div class="label">The patterns</div><div style="margin-top:6px">';
+    s.rows.forEach(function(r,ri){
+      var f=fOf(r.pattern), v=cur.res[ri];
+      var tag = v==='first' ? 'right first time' : v==='hint' ? 'after a hint' : 'shown';
+      h+='<div class="find"><div class="h"><span class="ph">'+esc(r.phrase)+'</span><span class="pill '+f+'">'+esc(r.pattern)+'</span><span class="tag'+(v==='first'?' got':'')+'">'+tag+'</span></div>'+
+        '<div class="why">'+esc(r.why)+'</div><ul class="qs">'+r.q.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>';
+    });
+    h+='</div></section>';
+
+    var mk=majorKey(s.major);
+    h+='<section class="card" aria-labelledby="s2"><div class="label" id="s2">Step 2 \u00b7 Which filter leads?</div><div class="opts">';
+    [['D','Deletion'],['G','Generalisation'],['X','Distortion'],['B','Blended (a tie)']].forEach(function(o){
+      var c='opt';
+      if(cur.filter){ if(o[0]===mk) c+=' right'; else if(o[0]===cur.filter) c+=' wrong'; }
+      var sw=o[0]==='B'?'background:linear-gradient(90deg,#5B8A72 33%,#B5653A 33% 66%,#7D2E3E 66%)':'background:'+FCOL[o[0]];
+      h+='<button class="'+c+'" data-f="'+o[0]+'"'+(cur.filter?' disabled':'')+'><span class="sw" style="'+sw+'"></span>'+o[1]+'</button>';
+    });
+    h+='</div>';
+    if(cur.filter){
+      var ok=cur.filter===mk;
+      h+='<div class="meter"><div style="border-top-color:#5B8A72"><div class="k" style="color:var(--sageText)">DELETION</div><div class="n">'+s.counts[0]+'</div></div>'+
+         '<div style="border-top-color:#B5653A"><div class="k" style="color:var(--copperText)">GENERALISATION</div><div class="n">'+s.counts[1]+'</div></div>'+
+         '<div style="border-top-color:#7D2E3E"><div class="k" style="color:var(--burgText)">DISTORTION</div><div class="n">'+s.counts[2]+'</div></div></div>'+
+         '<div class="fb '+(ok?'good':'bad')+'" aria-live="polite"><b>'+(ok?'Yes: ':'Not quite: ')+esc(s.major)+'</b> leads \u00b7 '+esc(s.load)+'.'+
+         (ok?'':' Count each pattern row once, by its filter. The highest count leads; a tie is blended.')+'</div>';
+    }
+    h+='</section>';
+    if(cur.filter){
+      h+='<section class="card state"><div class="label">State of the person</div><h3>'+esc(s.state)+'</h3>'+
+        (s.stateText?'<div class="small">'+esc(s.stateText)+'</div>':'')+
+        (s.undertone?'<div class="kv"><b>Undertone:</b> '+esc(s.undertone)+'</div>':'')+
+        (s.points?'<div class="kv pt"><b>Points to:</b> '+esc(s.points)+'</div>':'')+
+        (s.wayIn?'<div class="kv"><b>Way in:</b> '+esc(s.wayIn)+'</div>':'')+'</section>';
+      h+='<details class="card"><summary>Sample dialogue</summary><div class="in">'+
+        s.dialogue.map(function(l){return '<div class="b '+(l[0]==='coach'?'c':'s')+'">'+esc(l[1])+'</div>';}).join('')+
+        (s.refined?'<div class="note r"><b>Refined statement:</b> '+esc(s.refined)+'</div>':'')+
+        (s.outcome?'<div class="note o"><b style="color:var(--copperText)">Move to outcome:</b> '+esc(s.outcome)+'</div>':'')+
+        (s.teaching?'<div class="note t"><b>Teaching point:</b> '+esc(s.teaching)+'</div>':'')+'</div></details>';
+    }
+  }
+  view.innerHTML=h; view.appendChild(foot);
+  if(cur.focusK!=null){ var fc=view.querySelector('.chip[data-k="'+cur.focusK+'"]'); cur.focusK=null; if(fc) fc.focus({preventScroll:true}); }
+  if(cur.focusSel){ var fs=document.getElementById(cur.focusSel); cur.focusSel=null; if(fs) fs.focus({preventScroll:true}); }
+
+  var prev=s.i>0, next=s.i<D.length-1;
+  foot.innerHTML='<nav class="pn" aria-label="Statements"><button class="btn ghost" id="prev"'+(prev?'':' disabled')+'>\u2039 Previous</button><button class="btn primary" id="next"'+(next?'':' disabled')+'>'+(s.n===20&&next?'Worksheet '+(s.ws+1)+' \u203a':'Next \u203a')+'</button></nav>';
+  document.getElementById('prev').onclick=function(){ open(s.i-1); };
+  document.getElementById('next').onclick=function(){ open(s.i+1); };
+  bindTop(s);
+  [].forEach.call(view.querySelectorAll('.chip[data-k]:not([disabled])'),function(b){ b.onclick=function(){ toggleWord(+b.dataset.k); }; });
+  var wb=document.getElementById('wholeBtn'); if(wb) wb.onclick=function(){ cur.whole=!cur.whole; cur.sel={}; cur.focusSel='wholeBtn'; renderPractice(); };
+  var cb=document.getElementById('clearSel'); if(cb) cb.onclick=function(){ cur.whole=false; cur.sel={}; renderPractice(); };
+  var nb=document.getElementById('nameBtn'); if(nb) nb.onclick=function(){ nameSelection(nb); };
+  var fin=document.getElementById('finish'); if(fin) fin.onclick=finishStep1;
+  [].forEach.call(view.querySelectorAll('.opt[data-f]'),function(b){ b.onclick=function(){
+    cur.filter=b.dataset.f; var ok=cur.filter===majorKey(s.major);
+    var first=countable().filter(function(ri){return cur.res[ri]==='first';}).length;
+    S.done[s.i]={w:first+'/'+countable().length,f:ok?1:0}; save(); renderPractice();
+    var st=view.querySelector('.state'); if(st) setTimeout(function(){ st.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); },60);
+  }; });
+}
+
+function finishStep1(){
+  countable().forEach(function(ri){ if(!cur.res[ri]) cur.res[ri]='shown'; });
+  cur.finished=true; cur.fb=null; renderPractice();
+  var c=view.querySelector('.find'); if(c) setTimeout(function(){ c.closest('.card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); },60);
+}
+
+function toggleWord(k){
+  cur.whole=false;
+  if (cur.sel[k]) delete cur.sel[k]; else cur.sel[k]=1;
+  cur.focusK=k; renderPractice();
+}
+
+function nameSelection(btn){
+  var ks=selList(), label=cur.whole?'the whole sentence':selLabel(ks);
+  var cands=candidates(ks);
+  if (!cur.whole && !cands.length){
+    var allRows=[]; ks.forEach(function(k){ rowsAtWord(k).forEach(function(ri){ if(allRows.indexOf(ri)<0) allRows.push(ri); }); });
+    if (allRows.length){
+      cur.fb={kind:'info', head:'Already named', body:'<p>\u201c'+esc(label)+'\u201d: '+esc(allRows.map(function(ri){return cur.s.rows[ri].pattern;}).join(' and '))+'. Try other words.</p>'};
+      cur.sel={}; renderPractice(); return;
+    }
+  }
+  picker(label, btn);
+}
+
+function candidates(ks){
+  var rows=cur.s.rows, out=[];
+  rows.forEach(function(r,ri){
+    if (cur.res[ri]) return;
+    if (cur.whole){ out.push(ri); return; }
+    if (r.tok.some(function(k){ return ks.indexOf(k)>=0; })) out.push(ri);
+  });
+  return out;
+}
+
+function picker(label, btn){
+  lastFocus=btn;
+  var h='<div class="grab"></div><div class="label" id="sheetTitle">Name the pattern</div>'+
+    '<h2 class="serif" style="font-size:22px;color:var(--head);margin:2px 0 10px">\u201c'+esc(label)+'\u201d is\u2026</h2>';
+  ['D','G','X'].forEach(function(f){
+    h+='<div class="pgh" style="color:'+({D:'var(--sageText)',G:'var(--copperText)',X:'var(--burgText)'})[f]+'"><i class="sw" style="background:'+FCOL[f]+'"></i>'+FNAME[f]+'</div><div class="pgrid">';
+    PATS.forEach(function(p){ if(p[0]!==f) return;
+      h+='<button class="pbtn p'+f+'" data-p="'+esc(p[1])+'"><b>'+esc(p[1])+'</b><span>'+esc(p[3])+'</span></button>';
+    });
+    h+='</div>';
+  });
+  h+='<button class="btn ghost" id="pCancel" style="width:100%;margin-top:12px">Cancel</button>';
+  panel.innerHTML=h; sheetEl.classList.add('open'); sheetEl.setAttribute('aria-hidden','false');
+  [].forEach.call(panel.querySelectorAll('.pbtn'),function(b){ b.onclick=function(){ closeSheet(); answer(label, b.dataset.p); }; });
+  document.getElementById('pCancel').onclick=closeSheet;
+  var f=panel.querySelector('.pbtn'); if(f) f.focus();
+}
+
+function art(p){ var a=aOrAn(p); return a?a+' ':''; }
+function lc(t){ return t.charAt(0).toLowerCase()+t.slice(1); }
+
+function answer(label, p){
+  var s=cur.s, ks=selList(), whole=cur.whole, def=PDEF[p];
+  var cands=candidates(ks);
+  var finishSel=function(){ cur.sel={}; cur.whole=false; cur.focusSel='wholeBtn'; renderPractice(); };
+  var anyPattern=function(){ return cur.s.rows.map(function(r,ri){return ri;}).filter(function(ri){ return !cur.res[ri] && canon(cur.s.rows[ri].pattern)===p; }); };
+  var defLine='<p class="def"><b>'+esc(p)+'</b> is '+esc(lc(def.def))+'. Typical words: '+esc(def.clue)+'.</p>';
+
+  if (whole){
+    var wideHit=cands.filter(function(ri){ return canon(s.rows[ri].pattern)===p && isWide(s.rows[ri]); })[0];
+    if (wideHit!==undefined){ return credit(wideHit, p, finishSel, 'the whole sentence'); }
+    var narrow=anyPattern();
+    if (narrow.length){
+      var r0=s.rows[narrow[0]];
+      cur.fb={kind:'info', head:'Close: there is '+esc(art(p))+esc(p)+' here, on particular words',
+        body:'<p>This pattern sits on '+(r0.tok.length===1?'one word':'a few words')+', not the whole sentence. Select just '+(r0.tok.length===1?'that word':'those words')+' and name it again.</p>'+defLine};
+      return finishSel();
+    }
+    var wideRows=cands.filter(function(ri){ return isWide(s.rows[ri]); });
+    if (wideRows.length){ return wrongAttempt(wideRows[0], p, finishSel, 'the whole sentence'); }
+    cur.fb={kind:'bad', head:'Not across the whole sentence', body:'<p>The answer key has no '+esc(p)+' in this statement, and the patterns still to find sit on particular words. Try selecting words instead.</p>'+defLine};
+    return finishSel();
+  }
+
+  if (!cands.length){
+    ks.forEach(function(k){ if(!rowsAtWord(k).length) cur.extra[k]=1; });
+    var elsewhere=anyPattern().length;
+    cur.fb={kind:'bad', head:'No pattern on \u201c'+esc(label)+'\u201d',
+      body:'<p>The answer key marks no pattern on '+(ks.length>1?'these words':'this word')+'.'+(elsewhere?' There <b>is</b> '+esc(art(p))+esc(p)+' in this statement, on other words.':'')+'</p>'+defLine};
+    return finishSel();
+  }
+  var hit=cands.filter(function(ri){ return canon(s.rows[ri].pattern)===p; })[0];
+  if (hit!==undefined) return credit(hit, p, finishSel, label);
+  var tgt=cands.filter(function(ri){ return fOf(s.rows[ri].pattern)===PDEF[p].f; })[0];
+  if (tgt===undefined) tgt=cands[0];
+  return wrongAttempt(tgt, p, finishSel, label);
+}
+
+function credit(ri, p, done, label){
+  var r=cur.s.rows[ri];
+  cur.res[ri]= cur.tries[ri] ? 'hint' : 'first';
+  var where = r.tok.length ? '\u201c'+esc(r.phrase)+'\u201d' : 'The whole sentence';
+  var note = (label!=='the whole sentence' && r.tok.length && selLabel(r.tok).toLowerCase()!==label.toLowerCase()) ? '<p class="def">The answer key marks the phrase \u201c'+esc(r.phrase)+'\u201d.</p>' : '';
+  var left = cur.whole ? 0 : candidates(selList()).length;
+  cur.fb={kind:'good', head:'Right: '+where+' '+(r.tok.length?'is':'carries')+' '+esc(art(p))+esc(p),
+    body:'<p>'+esc(r.why)+'</p>'+note+(r.q[0]?'<p class="ask"><b>Ask:</b> '+esc(r.q[0])+'</p>':'')+
+         (left?'<p class="next"><b>Your selection carries another pattern too.</b> Select it again and name the next one.</p>':'')+
+         (resolvedCount()===countable().length?'<p class="next"><b>You have named every pattern.</b> Go to step 2.</p>':'')};
+  return done();
+}
+
+function wrongAttempt(tgt, p, done, label){
+  var r2=cur.s.rows[tgt], right=canon(r2.pattern), rd=PDEF[right]||{f:fOf(r2.pattern),def:'',clue:''}, def=PDEF[p];
+  cur.tries[tgt]=(cur.tries[tgt]||0)+1;
+  var chosen='<p class="def">You chose <b>'+esc(p)+'</b>: '+esc(lc(def.def))+'.</p>';
+  if (cur.tries[tgt]===1){
+    cur.fb={kind:'bad', head:'Not quite: \u201c'+esc(label)+'\u201d is not '+esc(art(p))+esc(p),
+      body:chosen+'<p class="hint"><b>Hint:</b> it is a <b>'+FNAME[rd.f]+'</b> pattern. Ask yourself: '+esc(hintQ(rd.f))+' Select it again and try another pattern.</p>'};
+  } else {
+    cur.res[tgt]='shown';
+    var where = r2.tok.length ? '\u201c'+esc(r2.phrase)+'\u201d' : 'the whole sentence';
+    cur.fb={kind:'bad', head:'The answer: '+where+' '+(r2.tok.length?'is':'carries')+' '+esc(art(right))+esc(r2.pattern),
+      body:chosen+'<p><b>Why it is '+esc(right)+':</b> '+esc(r2.why)+'</p>'+(rd.def?'<p class="def">'+esc(right)+' is '+esc(lc(rd.def))+'. Typical words: '+esc(rd.clue)+'.</p>':'')};
+  }
+  return done();
+}
+
+function hintQ(f){
+  return f==='D' ? 'what has been left out \u2013 who, what, how, or compared with what?'
+       : f==='G' ? 'what rule, limit or \u201calways\u201d is being set?'
+       : 'what meaning, cause or mind-reading has been added?';
+}
+
+
+
+// ---------- answer key view
+function cap(t){ t=String(t||''); return t.charAt(0).toUpperCase()+t.slice(1); }
+function renderKey(){
+  var s=cur.s, mk=majorKey(s.major);
+  var majCol = mk==='B' ? '#1F3B2D' : FCOL[mk];
+  var pts=(s.points||'').split(/ Undertone, /), main=pts.shift()||'';
+  var h=topBar(s)+'<section class="card"><div class="ctx">'+esc(s.context)+'</div><h1 class="quote">“'+esc(s.text)+'”</h1><div class="pills">'+
+    s.patterns.map(function(p){ return '<span class="pill '+fOf(p)+'">'+esc(p)+'</span>'; }).join('')+'</div></section>';
+  h+='<section class="prof" aria-label="Filter profile"><div class="counts">'+
+    '<div style="border-top-color:#5B8A72"><div class="k" style="color:var(--sageText)">DELETION</div><div class="n">'+s.counts[0]+'</div></div>'+
+    '<div style="border-top-color:#B5653A"><div class="k" style="color:var(--copperText)">GENERALISATION</div><div class="n">'+s.counts[1]+'</div></div>'+
+    '<div style="border-top-color:#7D2E3E"><div class="k" style="color:var(--burgText)">DISTORTION</div><div class="n">'+s.counts[2]+'</div></div>'+
+    '<div class="major" style="background:'+majCol+'"><div class="k">MAJOR FILTER</div><div class="v">'+esc(s.major.replace('Blended:','Blended'))+'</div><div class="l">'+esc(s.load)+'</div></div></div>'+
+    '<div class="st"><div class="lab">State of the person</div><h2>'+esc(s.state)+'</h2>'+(s.stateText?'<p style="margin:0">'+esc(s.stateText)+'</p>':'')+
+    '<div class="two"><div><div class="h" style="color:var(--sageText)">Points to · '+esc(main.split(':')[0])+'</div>'+esc(cap(main.split(':').slice(1).join(':').trim()))+'</div>'+
+    (pts.length? pts.map(function(u){ return '<div><div class="h" style="color:var(--copperText)">Undertone · '+esc(u.split(':')[0])+'</div>'+esc(cap(u.split(':').slice(1).join(':').trim()))+'</div>'; }).join('') :
+      (s.undertone?'<div><div class="h" style="color:var(--copperText)">Undertone</div>'+esc(s.undertone)+'</div>':''))+'</div>'+
+    (s.undertone&&pts.length?'<p class="qr" style="font-style:normal"><b>Undertone in the statement:</b> '+esc(s.undertone)+'</p>':'')+
+    (s.wayIn?'<p class="way"><b>Way in:</b> '+esc(s.wayIn)+'</p>':'')+'</div></section>';
+  h+='<section class="card" style="padding:8px 0"><div class="scroll"><table class="ak"><thead><tr><th>Exact phrase</th><th>Pattern</th><th>Explanation</th><th>Meta Model questions</th></tr></thead><tbody>'+
+    s.rows.map(function(r){ var f=fOf(r.pattern); return '<tr><td class="ph">'+esc(r.phrase)+'</td><td><span class="pill '+f+'">'+esc(r.pattern)+'</span></td><td>'+esc(r.why)+'</td><td><ul>'+r.q.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></td></tr>'; }).join('')+
+    '</tbody></table></div></section>';
+  h+='<section class="dlg" aria-label="Sample dialogue"><div class="lab">Sample dialogue</div>'+
+    s.dialogue.map(function(l){ return '<div class="b '+(l[0]==='coach'?'c':'s')+'">'+esc(l[1])+'</div>'; }).join('')+
+    (s.refined?'<div class="note r" style="margin-top:6px"><b>Refined statement:</b> '+esc(s.refined)+'</div>':'')+
+    (s.outcome?'<div class="note o"><b>Move to outcome:</b> '+esc(s.outcome)+'</div>':'')+
+    (s.teaching?'<div class="note t"><b>Teaching point:</b> '+esc(s.teaching)+'</div>':'')+'</section>';
+  var prev=s.i>0, next=s.i<D.length-1;
+  h+='<button class="btn ghost" id="toPractice" style="align-self:flex-start">Practise this statement</button>';
+  view.innerHTML=h;
+  foot.innerHTML='<nav class="pn" aria-label="Statements"><button class="btn ghost" id="prev"'+(prev?'':' disabled')+'>‹ Previous</button><button class="btn primary" id="next"'+(next?'':' disabled')+'>'+(s.n===20&&next?'Worksheet '+(s.ws+1)+' ›':'Next ›')+'</button></nav>';
+  bindTop(s);
+  document.getElementById('toPractice').onclick=function(){ S.mode='practice'; save(); showStatement(); };
+}
+function showStatement(){ if(S.mode==='key') renderKey(); else renderPractice(); }
+
+// ---------- pages
+function home(){
+  var n=totalDone(), last=D[S.last||0];
+  var h='<section class="cover"><div class="ey">PRACTICE WORKBOOK · STATE-PROFILE EDITION</div><h1><b>NLP</b><br><i>Meta Model</i></h1>'+
+    '<p>Practice sentences with answer keys, filter profiles and a reading of the speaker’s state for every statement.</p>'+
+    '<div class="stats">30 worksheets · 600 statements · 12 patterns · 3 filters</div>'+
+    '<div class="fbar"><span style="background:#5B8A72">DELETION</span><span style="background:#B5653A">GENERALISATION</span><span style="background:#7D2E3E">DISTORTION</span></div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="btn primary" href="#s'+last.ws+'-'+last.n+'">'+(n?'Continue at '+last.ws+'.'+last.n:'Start with worksheet 1')+'</a><a class="btn ghost" href="#guide-how" style="background:transparent;color:#fff;border-color:#4C6A59">How to use this workbook</a></div>'+
+    '<div class="by"><b>Dr. Siva Sankar Yellampalli</b><span>NLP PRACTITIONER SERIES</span><span style="color:#C8D6CC;letter-spacing:0;font-size:14px">For NLP Practitioner and Train-the-Trainer programmes</span></div></section>';
+  h+='<section><div class="lab" style="margin-bottom:10px">Before you start</div><div class="grid2">'+
+    GUIDES.map(function(g){ return '<a class="tile" href="#'+g[0]+'"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></a>'; }).join('')+'</div></section>';
+  GROUPS.forEach(function(g){
+    h+='<section><div class="lab" style="margin-bottom:10px">Worksheets '+g[0]+'–'+g[1]+' · '+esc(g[2])+'</div><div class="grid2">';
+    for(var w=g[0]; w<=g[1]; w++){ var W=BOOK.ws[w-1], d=doneIn(w);
+      h+='<a class="tile" href="#ws-'+w+'"><span class="n">'+w+'</span><b>'+esc(W.title)+'</b><span>'+esc(ctxOf(W))+(d?' · '+d+'/20 practised':'')+'</span></a>'; }
+    h+='</div></section>';
+  });
+  view.innerHTML=h;
+}
+function ctxOf(W){ var m=/Context:\s*(.*?)\s{2,}Focus:/.exec(W.meta); return m?m[1]:W.meta; }
+function focusOf(W){ var m=/Focus:\s*(.*)$/.exec(W.meta); return m?m[1].trim():''; }
+
+function wsPage(w){
+  var W=BOOK.ws[w-1], list=byWs[w];
+  var h='<div class="crumb"><a href="#home">Workbook</a> › Worksheet '+w+'</div>'+
+    '<section class="card"><div class="wshead"><div class="badge">'+String(w).padStart(2,'0')+'</div><div><div class="ctx">Worksheet '+w+' · '+esc(ctxOf(W))+'</div><h1>'+esc(W.title)+'</h1><div class="small muted">Focus: '+esc(focusOf(W))+'</div></div></div>'+
+    W.intro.map(function(p){ return '<p style="margin:16px 0 0">'+esc(p)+'</p>'; }).join('')+
+    (W.instructions?'<div class="instr"><b>Instructions:</b> '+esc(W.instructions)+'</div>':'')+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn primary" href="#s'+w+'-1" data-mode="practice">Practise all 20</a><a class="btn ghost" href="#s'+w+'-1" data-mode="key">Read the answer key</a></div></section>';
+  h+='<section class="card" style="padding:14px 26px"><div class="lab" style="padding:8px 4px">The 20 statements</div>'+
+    list.map(function(s){ var d=S.done[s.i];
+      return '<div class="srow"><span class="n">'+s.n+'</span><div class="t"><div class="c">'+esc(s.context)+'</div><a href="#s'+w+'-'+s.n+'" data-mode="practice">'+esc(s.text)+'</a> '+
+        (d?'<span class="done '+(d.f?'ok':'part')+'">'+(d.f?'✓ ':'')+esc(d.w)+'</span>':'')+'</div>'+
+        '<div class="act"><a href="#s'+w+'-'+s.n+'" data-mode="practice">Practise</a><a href="#s'+w+'-'+s.n+'" data-mode="key">Answer key</a></div></div>'; }).join('')+'</section>';
+  h+='<section class="card notes"><div class="lab">Trainer notes · Worksheet '+w+'</div>'+
+    W.notes.map(function(n){ return '<h3>'+esc(n.h)+'</h3><ul>'+n.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul>'; }).join('')+
+    (W.across?'<p class="across">'+esc(W.across)+'</p>':'')+'</section>';
+  h+='<nav class="pn" aria-label="Worksheets">'+(w>1?'<a class="btn ghost" href="#ws-'+(w-1)+'">‹ Worksheet '+(w-1)+'</a>':'<span></span>')+(w<30?'<a class="btn primary" href="#ws-'+(w+1)+'">Worksheet '+(w+1)+' ›</a>':'')+'</nav>';
+  view.innerHTML=h;
+  [].forEach.call(view.querySelectorAll('a[data-mode]'),function(a){ a.addEventListener('click',function(){ S.mode=a.dataset.mode; save(); }); });
+}
+
+var GUIDES=[['guide-how','How to use this workbook','Worksheets, answer keys and trainer notes'],['guide-patterns','The 12 patterns: quick reference','Clues and typical questions'],['guide-keys','How to read the answer keys','The five parts, and pattern names'],['guide-profiles','Filter profiles and states','How the counts and state readings work'],['guide-filters','The three filters at a glance','What each filter can point to']];
+var GSECT={};
+function splitFront(){
+  var parts=BOOK.front.split(/(?=<h2>)/);
+  var ids=['guide-how','guide-patterns','guide-keys','guide-profiles','guide-filters'];
+  parts.filter(function(p){return p.indexOf('<h2>')===0;}).forEach(function(p,i){ GSECT[ids[i]]=p; });
+}
+function guide(id){
+  var h='<div class="crumb"><a href="#home">Workbook</a> › Guide</div><nav class="gnav" aria-label="Guide pages">'+
+    GUIDES.map(function(g){ return '<a href="#'+g[0]+'"'+(g[0]===id?' aria-current="page"':'')+'>'+esc(g[1])+'</a>'; }).join('')+'</nav>'+
+    '<article class="card guide">'+(GSECT[id]||'')+'</article>';
+  var i=GUIDES.map(function(g){return g[0];}).indexOf(id);
+  h+='<nav class="pn">'+(i>0?'<a class="btn ghost" href="#'+GUIDES[i-1][0]+'">‹ '+esc(GUIDES[i-1][1])+'</a>':'<a class="btn ghost" href="#home">‹ Workbook</a>')+
+     (i<GUIDES.length-1?'<a class="btn primary" href="#'+GUIDES[i+1][0]+'">'+esc(GUIDES[i+1][1])+' ›</a>':'<a class="btn primary" href="#s1-1">Start worksheet 1 ›</a>')+'</nav>';
+  view.innerHTML=h;
+}
+
+function searchPage(q){
+  var t=q.toLowerCase().trim(), res=D.filter(function(s){ return s.text.toLowerCase().indexOf(t)>=0 || s.patterns.join(' ').toLowerCase().indexOf(t)>=0 || s.state.toLowerCase().indexOf(t)>=0; }).slice(0,80);
+  var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+  var h='<div class="crumb">Search</div><section class="card" style="padding:14px 26px"><div class="lab" style="padding:8px 4px">'+res.length+(res.length===80?'+':'')+' result'+(res.length===1?'':'s')+' for “'+esc(q)+'”</div>'+
+    (res.length? res.map(function(s){ return '<div class="srow"><span class="n">'+s.ws+'.'+s.n+'</span><div class="t"><div class="c">'+esc(TITLES[s.ws-1])+' · '+esc(s.state)+'</div><a href="#s'+s.ws+'-'+s.n+'">'+esc(s.text).replace(re,'<mark>$1</mark>')+'</a></div></div>'; }).join('') :
+      '<p class="muted">No statements match. Try a word from a statement, a pattern name or a state.</p>')+'</section>';
+  view.innerHTML=h; topNav('');
+}
+
+// ---------- routing
+function go(r){ if(location.hash.slice(1)===r) onRoute(); else location.hash=r; }
+function onRoute(){
+  if(!D.length) return;
+  var r=(location.hash||'#home').slice(1), m;
+  closeSheet();
+  if((m=/^s(\d+)-(\d+)$/.exec(r)) && byWs[+m[1]] && byWs[+m[1]][+m[2]-1]){
+    var s=byWs[+m[1]][+m[2]-1]; route=r;
+    if(!cur||cur.s.i!==s.i) cur=newPractice(s);
+    S.last=s.i; save(); showStatement(); topNav('home');
+  } else if((m=/^ws-(\d+)$/.exec(r)) && +m[1]>=1 && +m[1]<=30){ cur=null; route=r; wsPage(+m[1]); topNav('home'); sidebar(); }
+  else if(GSECT[r]){ cur=null; route=r; guide(r); topNav(r==='guide-keys'||r==='guide-profiles'?'guide-how':r); sidebar(); }
+  else { cur=null; route='home'; home(); topNav('home'); sidebar(); }
+  window.scrollTo(0,0); view.focus({preventScroll:true});
+}
+window.addEventListener('hashchange',onRoute);
+var qEl=document.getElementById('q'), qT=null;
+qEl.addEventListener('input',function(){ clearTimeout(qT); qT=setTimeout(function(){ if(qEl.value.trim().length>=2){ cur=null; searchPage(qEl.value); } else onRoute(); },180); });
+qEl.addEventListener('keydown',function(e){ if(e.key==='Escape'){ qEl.value=''; onRoute(); } });
+
+Promise.all([fetch('data.json').then(function(r){return r.json();}), fetch('book.json').then(function(r){return r.json();})]).then(function(x){
+  D=x[0]; BOOK=x[1]; TITLES=BOOK.ws.map(function(w){return w.title;});
+  D.forEach(function(s,i){ s.i=i; (byWs[s.ws]=byWs[s.ws]||[]).push(s); });
+  splitFront(); onRoute();
+}).catch(function(){ view.innerHTML='<p class="muted" style="padding:40px 0">The workbook could not load. Reload the page to try again.</p>'; });
+}
+</script>
+</body>
+</html>

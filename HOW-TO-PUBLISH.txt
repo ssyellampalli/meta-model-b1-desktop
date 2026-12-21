@@ -1,0 +1,20 @@
+NLP META MODEL WORKBOOK · DESKTOP EDITION
+Dr. Siva Sankar Yellampalli · NLP Practitioner Series
+
+Files: index.html, data.json (600 statements), book.json (front pages,
+worksheet introductions and trainer notes), icons/favicon-32.png.
+Keep them together. They must be served from a web address
+(https://...); opening index.html straight from your computer will not
+load the statements.
+
+ON GITHUB, NEXT TO THE PHONE APP
+1. In your existing repository (for example "meta-model"), choose
+   Add file > Upload files.
+2. Drag in this whole "ssy-meta-model-desktop" folder, but rename it to
+   "desktop" first, so the files end up in a folder called desktop.
+3. Commit changes. After a minute or two the desktop workbook is at
+   https://YOUR-USERNAME.github.io/meta-model/desktop/
+   and the phone app stays at https://YOUR-USERNAME.github.io/meta-model/
+
+To update later, upload the changed files into the same desktop folder.
+Progress is saved in each reader's own browser.
