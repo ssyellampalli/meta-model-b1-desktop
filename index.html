@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NLP Meta Model workbook</title>
-<meta name="claude:search" content="A desktop reading edition of the NLP Meta Model practice workbook: 30 worksheets and 600 statements with answer keys, filter profiles and a reading of the speaker's state. Readers switch between an interactive practice mode, where they select words and name the pattern, and the full answer key with questions, sample dialogue and trainer notes. Forest green and copper book styling with a worksheet sidebar, search and progress.">
+<meta name="claude:search" content="A desktop reading edition of NLP Meta Model practice workbook 1: 30 worksheets and 600 statements, each with an answer key, filter profile and a reading of the speaker&#x27;s state. Readers switch between interactive practice, where they select words and name the pattern, and the full answer key with questions, sample dialogue and trainer notes. Forest green and copper book styling with a worksheet sidebar, search and progress.">
 <meta name="theme-color" content="#1F3B2D">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{color-scheme:light dark;
   --forest:#1F3B2D; --copper:#B5653A; --sage:#5B8A72; --burg:#7D2E3E; --mist:#C8D6CC;
@@ -44,19 +46,19 @@ main:focus,main:focus-visible{outline:none}
 .search{display:flex;align-items:center;gap:8px;background:#2C4B3B;border-radius:8px;padding:6px 12px;min-width:240px}
 .search input{background:transparent;border:0;color:#fff;font:inherit;font-size:16px;width:100%;padding:4px 0}
 .search input::placeholder{color:#B9C9BE}
+.instTop{display:inline-flex;align-items:center;gap:6px;background:var(--copper);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;min-height:40px}
+.instTop[hidden]{display:none}
+.inst{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.inst img{border-radius:14px;flex:none}
+.inst .t{flex:1 1 300px}.inst .t>b{font-size:18px;color:var(--head)}
 @media (max-width:899px){.top{position:static}.top .in{padding:12px 16px;gap:10px}.top nav{flex:1 1 100%;order:3;gap:4px 16px}.search{flex:1 1 100%;order:2;min-width:0}main{order:-1}}
 .search input:focus{outline:none}.search:focus-within{outline:2px solid #E9A57F}
 </style>
 <header class="top">
   <div class="in">
     <a class="brand" href="#home"><span class="mono" aria-hidden="true">SSY</span><span><span class="a" style="display:block">DR. SIVA SANKAR YELLAMPALLI</span><span class="s" style="display:block">NLP PRACTITIONER SERIES</span></span></a>
-    <nav aria-label="Sections">
-      <a href="#home" data-nav="home">Meta Model workbook</a>
-      <a href="#guide-filters" data-nav="guide-filters">Filter cards</a>
-      <a href="#guide-patterns" data-nav="guide-patterns">Pattern reference</a>
-      <a href="#guide-how" data-nav="guide-how">How to use</a>
-    </nav>
-    <label class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8D6CC" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search statements</span><input id="q" type="search" placeholder="Search 600 statements" autocomplete="off"></label>
+    <nav aria-label="Sections" id="topnav"></nav>
+    <button class="instTop" id="instTop" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Install</button>
+    <label class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8D6CC" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search statements</span><input id="q" type="search" placeholder="Search statements" autocomplete="off"></label>
   </div>
 </header>
 
@@ -81,7 +83,7 @@ main{flex:999 1 600px;min-width:0;max-width:900px;display:flex;flex-direction:co
 @media (max-width:600px){.wrap{padding:16px}.card{padding:18px}}
 </style>
 <div class="wrap">
-  <aside class="side" id="side" aria-label="Worksheets"></aside>
+  <aside class="side" id="side" aria-label="Contents"></aside>
   <main id="view" tabindex="-1"><p class="lab" style="padding:40px 0">Loading the workbook…</p></main>
 </div>
 
@@ -124,7 +126,8 @@ table.ak ul{margin:0;padding-left:18px}
 .b.c{align-self:flex-start;background:var(--forest);color:#fff;border-radius:14px 14px 14px 4px}
 .b.s{align-self:flex-end;background:var(--copperTint);border-radius:14px 14px 4px 14px;font-style:italic}
 .note{border-radius:10px;padding:14px 18px}
-.note.r{background:var(--sageTint)}.note.o{background:var(--white);border:1px solid var(--copper)}.note.t{background:var(--white);border:1px solid var(--rule)}
+.note.r{background:var(--sageTint)}.note.a{background:var(--pick);border-left:4px solid var(--forest)}
+.hyp{font-family:var(--serif);font-weight:700;color:var(--copperText);font-size:17px}.note.o{background:var(--white);border:1px solid var(--copper)}.note.t{background:var(--white);border:1px solid var(--rule)}
 .note b{color:var(--head)}.note.o b{color:var(--copperText)}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;border:0;padding:10px 20px;font-weight:700;text-decoration:none}
@@ -239,6 +242,8 @@ details .in{padding-bottom:20px;display:flex;flex-direction:column;gap:10px}
 .guide th{background:var(--forest);color:#fff;text-align:left;padding:10px 12px;font-size:13px;letter-spacing:1px}
 .guide td{border-top:1px solid var(--rule);padding:10px 12px;vertical-align:top}
 .guide td p,.guide th p{margin:0}
+.guide tr:not(:first-child) th{background:var(--white);color:var(--ink);font-weight:400;letter-spacing:0;font-size:15px;border-top:1px solid var(--rule)}
+.guide tr:not(:first-child) th:first-child{font-weight:700}
 .guide .fcard{background:var(--white);border:1px solid var(--rule);border-top:6px solid var(--stone);border-radius:12px;padding:20px 24px;margin:14px 0}
 .guide .fcard.D{border-top-color:var(--sage)}.guide .fcard.G{border-top-color:var(--copper)}.guide .fcard.X{border-top-color:var(--burg)}
 .guide .fcard.D h4{color:var(--sageText)}.guide .fcard.G h4{color:var(--copperText)}.guide .fcard.X h4{color:var(--burgText)}
@@ -255,7 +260,7 @@ footer.sig{border-top:1px solid var(--rule);background:var(--white);margin-top:2
 footer.sig div{max-width:1320px;margin:0 auto;padding:16px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--stone)}
 mark{background:var(--copperTint);color:inherit;padding:0 2px;border-radius:3px}
 </style>
-<footer class="sig"><div><span><b class="serif" style="color:var(--copperText);font-style:italic">SSY</b> &nbsp;Dr. Siva Sankar Yellampalli · NLP Practitioner Series</span><span>NLP Meta Model · Practice workbook · State-profile edition</span></div></footer>
+<footer class="sig"><div><span><b class="serif" style="color:var(--copperText);font-style:italic">SSY</b> &nbsp;Dr. Siva Sankar Yellampalli · NLP Practitioner Series</span><span id="footR"></span></div></footer>
 
 <div class="sheet" id="sheet" aria-hidden="true">
   <button class="bg" id="sheetBg" aria-label="Close"></button>
@@ -266,15 +271,16 @@ mark{background:var(--copperTint);color:inherit;padding:0 2px;border-radius:3px}
 {
 'use strict';
 var D=[], BOOK={ws:[],front:''}, byWs={}, cur=null, route='home';
-var TITLES=[], GROUPS=[[1,12,'One pattern at a time'],[13,17,'Patterns by filter and confused pairs'],[18,27,'All patterns in context'],[28,30,'Advanced and assessment']];
+var TITLES=[], GROUPS=[], U='Worksheet', NWS=30;
+function per(w){ return (byWs[w]||[]).length; }
 var FILTER={"Unspecified Noun":"D","Unspecified Verb":"D","Comparison":"D","Judgement":"D","Nominalisation":"D","Universal Quantifier":"G","Modal Operator of Possibility":"G","Modal Operator of Necessity":"G","Mind Reading":"X","Cause and Effect":"X","Complex Equivalence":"X","Presupposition":"X"};
 var FNAME={D:'Deletion',G:'Generalisation',X:'Distortion'}, FCOL={D:'#5B8A72',G:'#B5653A',X:'#7D2E3E'};
 function fOf(p){ for (var k in FILTER){ if (p.replace(/\s+/g,' ').indexOf(k)===0) return FILTER[k]; } return 'D'; }
 function majorKey(m){ return m.indexOf('Blended')===0 ? 'B' : ({Deletion:'D',Generalisation:'G',Distortion:'X'})[m]; }
 function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 
-var KEY='ssy-mm-desktop-v1', S={done:{},last:0,mode:'practice'};
-try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); S.done=o.done||{}; S.last=o.last||0; S.mode=o.mode||'practice'; } }catch(e){}
+var KEY='ssy-mm-desktop', S={done:{},last:0,mode:'practice'};
+function loadS(){ try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); S.done=o.done||{}; S.last=o.last||0; S.mode=o.mode||'practice'; } }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} sidebar(); }
 function doneIn(ws){ return (byWs[ws]||[]).filter(function(s){return S.done[s.i];}).length; }
 function totalDone(){ return Object.keys(S.done).length; }
@@ -290,12 +296,12 @@ sheetEl.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(
 function sidebar(){
   if(!D.length) return;
   var n=totalDone(), curWs=cur?cur.s.ws:(route.indexOf('ws-')===0?+route.slice(3):0);
-  var h='<div><div class="lab">Your progress</div><div class="small" style="margin:4px 0 8px">'+n+' of 600 statements practised</div><div class="bar"><i style="width:'+(n/6)+'%"></i></div></div>'+
-    '<nav class="wsnav" aria-label="Worksheets">';
+  var h='<div><div class="lab">Your progress</div><div class="small" style="margin:4px 0 8px">'+n+' of '+D.length+' statements practised</div><div class="bar"><i style="width:'+(n/D.length*100)+'%"></i></div></div>'+
+    '<nav class="wsnav" aria-label="'+U+'s">';
   GROUPS.forEach(function(g){
     h+='<div class="g">'+esc(g[2])+'</div>';
     for(var w=g[0]; w<=g[1]; w++){ var d=doneIn(w);
-      h+='<a href="#ws-'+w+'"'+(w===curWs?' aria-current="page"':'')+'><b>'+w+'</b><span>'+esc(TITLES[w-1])+'</span><em>'+(d?d+'/20':'')+'</em></a>'; }
+      h+='<a href="#ws-'+w+'"'+(w===curWs?' aria-current="page"':'')+'><b>'+w+'</b><span>'+esc(TITLES[w-1])+'</span><em>'+(d?d+'/'+per(w):'')+'</em></a>'; }
   });
   h+='</nav><div class="key3"><div class="lab" style="margin-bottom:2px">The three filters</div>'+
      '<div><span class="sw" style="background:#5B8A72"></span>Deletion · the blank spots</div>'+
@@ -309,7 +315,7 @@ function topNav(name){ [].forEach.call(document.querySelectorAll('.top nav a'),f
 // ---------- statement header (shared by both modes)
 function topBar(s){
   var practice=S.mode==='practice';
-  return '<div class="crumbrow"><div class="crumb"><a href="#ws-'+s.ws+'" id="wsSheet">Worksheet '+s.ws+' · '+esc(TITLES[s.ws-1])+'</a> › Statement '+s.n+' of 20</div>'+
+  return '<div class="crumbrow"><div class="crumb"><a href="#ws-'+s.ws+'" id="wsSheet">'+U+' '+s.ws+' · '+esc(TITLES[s.ws-1])+'</a> › Statement '+s.n+' of '+per(s.ws)+'</div>'+
     '<div class="seg" role="group" aria-label="Mode"><button data-m="practice" aria-pressed="'+practice+'">Practice</button><button data-m="key" aria-pressed="'+(!practice)+'">Answer key</button></div></div>';
 }
 function bindTop(s){
@@ -432,8 +438,10 @@ function renderPractice(){
         (s.undertone?'<div class="kv"><b>Undertone:</b> '+esc(s.undertone)+'</div>':'')+
         (s.points?'<div class="kv pt"><b>Points to:</b> '+esc(s.points)+'</div>':'')+
         (s.wayIn?'<div class="kv"><b>Way in:</b> '+esc(s.wayIn)+'</div>':'')+'</section>';
+      h+=mpHtml(s);
       h+='<details class="card"><summary>Sample dialogue</summary><div class="in">'+
         s.dialogue.map(function(l){return '<div class="b '+(l[0]==='coach'?'c':'s')+'">'+esc(l[1])+'</div>';}).join('')+
+        (s.after?'<div class="note a"><b>After testing:</b> '+esc(s.after)+'</div>':'')+
         (s.refined?'<div class="note r"><b>Refined statement:</b> '+esc(s.refined)+'</div>':'')+
         (s.outcome?'<div class="note o"><b style="color:var(--copperText)">Move to outcome:</b> '+esc(s.outcome)+'</div>':'')+
         (s.teaching?'<div class="note t"><b>Teaching point:</b> '+esc(s.teaching)+'</div>':'')+'</div></details>';
@@ -444,7 +452,7 @@ function renderPractice(){
   if(cur.focusSel){ var fs=document.getElementById(cur.focusSel); cur.focusSel=null; if(fs) fs.focus({preventScroll:true}); }
 
   var prev=s.i>0, next=s.i<D.length-1;
-  foot.innerHTML='<nav class="pn" aria-label="Statements"><button class="btn ghost" id="prev"'+(prev?'':' disabled')+'>\u2039 Previous</button><button class="btn primary" id="next"'+(next?'':' disabled')+'>'+(s.n===20&&next?'Worksheet '+(s.ws+1)+' \u203a':'Next \u203a')+'</button></nav>';
+  foot.innerHTML='<nav class="pn" aria-label="Statements"><button class="btn ghost" id="prev"'+(prev?'':' disabled')+'>\u2039 Previous</button><button class="btn primary" id="next"'+(next?'':' disabled')+'>'+(s.n===per(s.ws)&&next?U+' '+(s.ws+1)+' \u203a':'Next \u203a')+'</button></nav>';
   document.getElementById('prev').onclick=function(){ open(s.i-1); };
   document.getElementById('next').onclick=function(){ open(s.i+1); };
   bindTop(s);
@@ -592,12 +600,17 @@ function hintQ(f){
 
 
 // ---------- answer key view
+function mpHtml(s){
+  if(!s.mp||!s.mp.length) return '';
+  return '<section class="card mp" style="padding:8px 0"><div class="lab" style="padding:14px 16px 4px">Meta-program hypothesis</div><div class="scroll"><table class="ak"><thead><tr><th>Meta program</th><th>Hypothesis</th><th>Why</th><th>Question to test it</th></tr></thead><tbody>'+
+    s.mp.map(function(m){ return '<tr><td class="ph">'+esc(m[0])+'</td><td><span class="hyp">'+esc(m[1])+'</span></td><td>'+esc(m[2])+'</td><td>'+esc(m[3])+'</td></tr>'; }).join('')+'</tbody></table></div></section>';
+}
 function cap(t){ t=String(t||''); return t.charAt(0).toUpperCase()+t.slice(1); }
 function renderKey(){
   var s=cur.s, mk=majorKey(s.major);
   var majCol = mk==='B' ? '#1F3B2D' : FCOL[mk];
   var pts=(s.points||'').split(/ Undertone, /), main=pts.shift()||'';
-  var h=topBar(s)+'<section class="card"><div class="ctx">'+esc(s.context)+'</div><h1 class="quote">“'+esc(s.text)+'”</h1><div class="pills">'+
+  var h=topBar(s)+'<section class="card"><div class="ctx">'+esc(s.context)+'</div><h1 class="quote">“'+esc(s.text)+'”</h1>'+(s.deleted?'<p class="small" style="margin:12px 0 0"><b style="color:var(--sageText)">Information deleted:</b> '+esc(s.deleted)+'</p>':'')+'<div class="pills">'+
     s.patterns.map(function(p){ return '<span class="pill '+fOf(p)+'">'+esc(p)+'</span>'; }).join('')+'</div></section>';
   h+='<section class="prof" aria-label="Filter profile"><div class="counts">'+
     '<div style="border-top-color:#5B8A72"><div class="k" style="color:var(--sageText)">DELETION</div><div class="n">'+s.counts[0]+'</div></div>'+
@@ -610,18 +623,20 @@ function renderKey(){
       (s.undertone?'<div><div class="h" style="color:var(--copperText)">Undertone</div>'+esc(s.undertone)+'</div>':''))+'</div>'+
     (s.undertone&&pts.length?'<p class="qr" style="font-style:normal"><b>Undertone in the statement:</b> '+esc(s.undertone)+'</p>':'')+
     (s.wayIn?'<p class="way"><b>Way in:</b> '+esc(s.wayIn)+'</p>':'')+'</div></section>';
-  h+='<section class="card" style="padding:8px 0"><div class="scroll"><table class="ak"><thead><tr><th>Exact phrase</th><th>Pattern</th><th>Explanation</th><th>Meta Model questions</th></tr></thead><tbody>'+
+  h+='<section class="card" style="padding:8px 0"><div class="scroll"><table class="ak"><thead><tr><th>'+esc(BOOK.phraseHead||'Exact phrase')+'</th><th>Pattern</th><th>Explanation</th><th>Meta Model questions</th></tr></thead><tbody>'+
     s.rows.map(function(r){ var f=fOf(r.pattern); return '<tr><td class="ph">'+esc(r.phrase)+'</td><td><span class="pill '+f+'">'+esc(r.pattern)+'</span></td><td>'+esc(r.why)+'</td><td><ul>'+r.q.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></td></tr>'; }).join('')+
     '</tbody></table></div></section>';
+  h+=mpHtml(s);
   h+='<section class="dlg" aria-label="Sample dialogue"><div class="lab">Sample dialogue</div>'+
     s.dialogue.map(function(l){ return '<div class="b '+(l[0]==='coach'?'c':'s')+'">'+esc(l[1])+'</div>'; }).join('')+
+    (s.after?'<div class="note a" style="margin-top:6px"><b>After testing:</b> '+esc(s.after)+'</div>':'')+
     (s.refined?'<div class="note r" style="margin-top:6px"><b>Refined statement:</b> '+esc(s.refined)+'</div>':'')+
     (s.outcome?'<div class="note o"><b>Move to outcome:</b> '+esc(s.outcome)+'</div>':'')+
     (s.teaching?'<div class="note t"><b>Teaching point:</b> '+esc(s.teaching)+'</div>':'')+'</section>';
   var prev=s.i>0, next=s.i<D.length-1;
   h+='<button class="btn ghost" id="toPractice" style="align-self:flex-start">Practise this statement</button>';
   view.innerHTML=h;
-  foot.innerHTML='<nav class="pn" aria-label="Statements"><button class="btn ghost" id="prev"'+(prev?'':' disabled')+'>‹ Previous</button><button class="btn primary" id="next"'+(next?'':' disabled')+'>'+(s.n===20&&next?'Worksheet '+(s.ws+1)+' ›':'Next ›')+'</button></nav>';
+  foot.innerHTML='<nav class="pn" aria-label="Statements"><button class="btn ghost" id="prev"'+(prev?'':' disabled')+'>‹ Previous</button><button class="btn primary" id="next"'+(next?'':' disabled')+'>'+(s.n===per(s.ws)&&next?U+' '+(s.ws+1)+' ›':'Next ›')+'</button></nav>';
   bindTop(s);
   document.getElementById('toPractice').onclick=function(){ S.mode='practice'; save(); showStatement(); };
 }
@@ -630,51 +645,52 @@ function showStatement(){ if(S.mode==='key') renderKey(); else renderPractice();
 // ---------- pages
 function home(){
   var n=totalDone(), last=D[S.last||0];
-  var h='<section class="cover"><div class="ey">PRACTICE WORKBOOK · STATE-PROFILE EDITION</div><h1><b>NLP</b><br><i>Meta Model</i></h1>'+
-    '<p>Practice sentences with answer keys, filter profiles and a reading of the speaker’s state for every statement.</p>'+
-    '<div class="stats">30 worksheets · 600 statements · 12 patterns · 3 filters</div>'+
+  var h='<section class="cover"><div class="ey">'+esc(BOOK.eyebrow)+'</div><h1><b>NLP</b><br><i>Meta Model</i></h1>'+
+    '<p>'+esc(BOOK.subtitle)+'</p>'+
+    '<div class="stats">'+esc(BOOK.stats)+'</div>'+
     '<div class="fbar"><span style="background:#5B8A72">DELETION</span><span style="background:#B5653A">GENERALISATION</span><span style="background:#7D2E3E">DISTORTION</span></div>'+
-    '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="btn primary" href="#s'+last.ws+'-'+last.n+'">'+(n?'Continue at '+last.ws+'.'+last.n:'Start with worksheet 1')+'</a><a class="btn ghost" href="#guide-how" style="background:transparent;color:#fff;border-color:#4C6A59">How to use this workbook</a></div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="btn primary" href="#s'+last.ws+'-'+last.n+'">'+(n?'Continue at '+last.ws+'.'+last.n:'Start with '+U.toLowerCase()+' 1')+'</a><a class="btn ghost" href="#guide-how" style="background:transparent;color:#fff;border-color:#4C6A59">How to use this workbook</a></div>'+
     '<div class="by"><b>Dr. Siva Sankar Yellampalli</b><span>NLP PRACTITIONER SERIES</span><span style="color:#C8D6CC;letter-spacing:0;font-size:14px">For NLP Practitioner and Train-the-Trainer programmes</span></div></section>';
+  h+=installCard();
   h+='<section><div class="lab" style="margin-bottom:10px">Before you start</div><div class="grid2">'+
     GUIDES.map(function(g){ return '<a class="tile" href="#'+g[0]+'"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></a>'; }).join('')+'</div></section>';
   GROUPS.forEach(function(g){
-    h+='<section><div class="lab" style="margin-bottom:10px">Worksheets '+g[0]+'–'+g[1]+' · '+esc(g[2])+'</div><div class="grid2">';
+    h+='<section><div class="lab" style="margin-bottom:10px">'+U+'s '+g[0]+'–'+g[1]+' · '+esc(g[2])+'</div><div class="grid2">';
     for(var w=g[0]; w<=g[1]; w++){ var W=BOOK.ws[w-1], d=doneIn(w);
-      h+='<a class="tile" href="#ws-'+w+'"><span class="n">'+w+'</span><b>'+esc(W.title)+'</b><span>'+esc(ctxOf(W))+(d?' · '+d+'/20 practised':'')+'</span></a>'; }
+      h+='<a class="tile" href="#ws-'+w+'"><span class="n">'+w+'</span><b>'+esc(W.title)+'</b><span>'+esc(tileOf(W))+(d?' · '+d+'/'+per(w)+' practised':'')+'</span></a>'; }
     h+='</div></section>';
   });
-  view.innerHTML=h;
+  view.innerHTML=h; bindInstall();
 }
-function ctxOf(W){ var m=/Context:\s*(.*?)\s{2,}Focus:/.exec(W.meta); return m?m[1]:W.meta; }
-function focusOf(W){ var m=/Focus:\s*(.*)$/.exec(W.meta); return m?m[1].trim():''; }
+function metaPairs(W){ var out=[], re=/([A-Z][A-Za-z ]*?):\s+(.*?)(?=\s{2,}[A-Z][A-Za-z ]*?:\s|$)/g, m; while((m=re.exec(W.meta))) out.push([m[1].trim(),m[2].trim()]); return out; }
+function metaVal(W,k){ var p=metaPairs(W).filter(function(x){return x[0]===k;})[0]; return p?p[1]:''; }
+function tileOf(W){ return metaVal(W,BOOK.tile)||W.meta; }
 
 function wsPage(w){
   var W=BOOK.ws[w-1], list=byWs[w];
-  var h='<div class="crumb"><a href="#home">Workbook</a> › Worksheet '+w+'</div>'+
-    '<section class="card"><div class="wshead"><div class="badge">'+String(w).padStart(2,'0')+'</div><div><div class="ctx">Worksheet '+w+' · '+esc(ctxOf(W))+'</div><h1>'+esc(W.title)+'</h1><div class="small muted">Focus: '+esc(focusOf(W))+'</div></div></div>'+
+  var h='<div class="crumb"><a href="#home">Workbook</a> › '+U+' '+w+'</div>'+
+    '<section class="card"><div class="wshead"><div class="badge">'+String(w).padStart(2,'0')+'</div><div><div class="ctx">'+U+' '+w+'</div><h1>'+esc(W.title)+'</h1><div class="small muted">'+metaPairs(W).map(function(p){return esc(p[0])+': '+esc(p[1]);}).join(' &nbsp;·&nbsp; ')+'</div></div></div>'+
     W.intro.map(function(p){ return '<p style="margin:16px 0 0">'+esc(p)+'</p>'; }).join('')+
     (W.instructions?'<div class="instr"><b>Instructions:</b> '+esc(W.instructions)+'</div>':'')+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn primary" href="#s'+w+'-1" data-mode="practice">Practise all 20</a><a class="btn ghost" href="#s'+w+'-1" data-mode="key">Read the answer key</a></div></section>';
-  h+='<section class="card" style="padding:14px 26px"><div class="lab" style="padding:8px 4px">The 20 statements</div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn primary" href="#s'+w+'-1" data-mode="practice">Practise all '+per(w)+'</a><a class="btn ghost" href="#s'+w+'-1" data-mode="key">Read the answer key</a></div></section>';
+  h+='<section class="card" style="padding:14px 26px"><div class="lab" style="padding:8px 4px">The '+per(w)+' statements</div>'+
     list.map(function(s){ var d=S.done[s.i];
       return '<div class="srow"><span class="n">'+s.n+'</span><div class="t"><div class="c">'+esc(s.context)+'</div><a href="#s'+w+'-'+s.n+'" data-mode="practice">'+esc(s.text)+'</a> '+
         (d?'<span class="done '+(d.f?'ok':'part')+'">'+(d.f?'✓ ':'')+esc(d.w)+'</span>':'')+'</div>'+
         '<div class="act"><a href="#s'+w+'-'+s.n+'" data-mode="practice">Practise</a><a href="#s'+w+'-'+s.n+'" data-mode="key">Answer key</a></div></div>'; }).join('')+'</section>';
-  h+='<section class="card notes"><div class="lab">Trainer notes · Worksheet '+w+'</div>'+
+  h+='<section class="card notes"><div class="lab">Trainer notes · '+U+' '+w+'</div>'+
     W.notes.map(function(n){ return '<h3>'+esc(n.h)+'</h3><ul>'+n.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul>'; }).join('')+
     (W.across?'<p class="across">'+esc(W.across)+'</p>':'')+'</section>';
-  h+='<nav class="pn" aria-label="Worksheets">'+(w>1?'<a class="btn ghost" href="#ws-'+(w-1)+'">‹ Worksheet '+(w-1)+'</a>':'<span></span>')+(w<30?'<a class="btn primary" href="#ws-'+(w+1)+'">Worksheet '+(w+1)+' ›</a>':'')+'</nav>';
+  h+='<nav class="pn" aria-label="'+U+'s">'+(w>1?'<a class="btn ghost" href="#ws-'+(w-1)+'">‹ '+U+' '+(w-1)+'</a>':'<span></span>')+(w<NWS?'<a class="btn primary" href="#ws-'+(w+1)+'">'+U+' '+(w+1)+' ›</a>':'')+'</nav>';
   view.innerHTML=h;
   [].forEach.call(view.querySelectorAll('a[data-mode]'),function(a){ a.addEventListener('click',function(){ S.mode=a.dataset.mode; save(); }); });
 }
 
-var GUIDES=[['guide-how','How to use this workbook','Worksheets, answer keys and trainer notes'],['guide-patterns','The 12 patterns: quick reference','Clues and typical questions'],['guide-keys','How to read the answer keys','The five parts, and pattern names'],['guide-profiles','Filter profiles and states','How the counts and state readings work'],['guide-filters','The three filters at a glance','What each filter can point to']];
-var GSECT={};
+var GUIDES=[], GSECT={};
 function splitFront(){
-  var parts=BOOK.front.split(/(?=<h2>)/);
-  var ids=['guide-how','guide-patterns','guide-keys','guide-profiles','guide-filters'];
-  parts.filter(function(p){return p.indexOf('<h2>')===0;}).forEach(function(p,i){ GSECT[ids[i]]=p; });
+  var parts=BOOK.front.split(/(?=<h2>)/).filter(function(p){return p.indexOf('<h2>')===0;});
+  parts.forEach(function(p,i){ var g=BOOK.guides[i]; if(g) GSECT[g[0]]=p; });
+  GUIDES=BOOK.guides.filter(function(g){ return GSECT[g[0]]; });
 }
 function guide(id){
   var h='<div class="crumb"><a href="#home">Workbook</a> › Guide</div><nav class="gnav" aria-label="Guide pages">'+
@@ -682,7 +698,7 @@ function guide(id){
     '<article class="card guide">'+(GSECT[id]||'')+'</article>';
   var i=GUIDES.map(function(g){return g[0];}).indexOf(id);
   h+='<nav class="pn">'+(i>0?'<a class="btn ghost" href="#'+GUIDES[i-1][0]+'">‹ '+esc(GUIDES[i-1][1])+'</a>':'<a class="btn ghost" href="#home">‹ Workbook</a>')+
-     (i<GUIDES.length-1?'<a class="btn primary" href="#'+GUIDES[i+1][0]+'">'+esc(GUIDES[i+1][1])+' ›</a>':'<a class="btn primary" href="#s1-1">Start worksheet 1 ›</a>')+'</nav>';
+     (i<GUIDES.length-1?'<a class="btn primary" href="#'+GUIDES[i+1][0]+'">'+esc(GUIDES[i+1][1])+' ›</a>':'<a class="btn primary" href="#s1-1">Start '+U.toLowerCase()+' 1 ›</a>')+'</nav>';
   view.innerHTML=h;
 }
 
@@ -705,18 +721,46 @@ function onRoute(){
     var s=byWs[+m[1]][+m[2]-1]; route=r;
     if(!cur||cur.s.i!==s.i) cur=newPractice(s);
     S.last=s.i; save(); showStatement(); topNav('home');
-  } else if((m=/^ws-(\d+)$/.exec(r)) && +m[1]>=1 && +m[1]<=30){ cur=null; route=r; wsPage(+m[1]); topNav('home'); sidebar(); }
-  else if(GSECT[r]){ cur=null; route=r; guide(r); topNav(r==='guide-keys'||r==='guide-profiles'?'guide-how':r); sidebar(); }
+  } else if((m=/^ws-(\d+)$/.exec(r)) && +m[1]>=1 && +m[1]<=NWS){ cur=null; route=r; wsPage(+m[1]); topNav('home'); sidebar(); }
+  else if(GSECT[r]){ cur=null; route=r; guide(r); topNav(BOOK.nav.some(function(x){return x[1]===r;})?r:BOOK.nav[BOOK.nav.length-1][1]); sidebar(); }
   else { cur=null; route='home'; home(); topNav('home'); sidebar(); }
   window.scrollTo(0,0); view.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',onRoute);
+
+// ---------- install as a desktop app
+var deferred=null, standalone=false, hideInst=false, isMacSafari=/Macintosh/.test(navigator.userAgent)&&/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg/.test(navigator.userAgent);
+try{ standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches; }catch(e){}
+function instKey(){ return KEY+'-install-hide'; }
+function installCard(){
+  try{ hideInst=localStorage.getItem(instKey())==='1'; }catch(e){}
+  if(standalone||hideInst) return '';
+  var how = deferred ? '<button class="btn dark" id="instBtn">Install on this computer</button>'
+    : isMacSafari ? '<p class="small" style="margin:6px 0 0">In Safari, choose <b>File › Add to Dock</b>.</p>'
+    : '<p class="small" style="margin:6px 0 0">In Chrome or Edge, click the install icon at the right of the address bar, or open the browser menu and choose <b>Install</b>.</p>';
+  return '<section class="card inst"><img src="icons/icon-192.png" alt="" width="64" height="64"><div class="t"><b>Install this workbook on your computer</b><div class="small muted">It opens in its own window from your desktop or dock, and works without internet after the first visit.</div>'+how+'</div><button class="btn ghost" id="instHide" style="min-height:40px;font-size:14px">Not now</button></section>';
+}
+function bindInstall(){
+  var b=document.getElementById('instBtn'); if(b) b.onclick=doInstall;
+  var h=document.getElementById('instHide'); if(h) h.onclick=function(){ try{ localStorage.setItem(instKey(),'1'); }catch(e){} hideInst=true; var c=view.querySelector('.inst'); if(c) c.remove(); };
+}
+function doInstall(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; document.getElementById('instTop').hidden=true; if(route==='home') home(); }); }
+document.getElementById('instTop').onclick=doInstall;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; document.getElementById('instTop').hidden=false; if(route==='home'&&D.length) home(); });
+window.addEventListener('appinstalled',function(){ deferred=null; standalone=true; document.getElementById('instTop').hidden=true; if(route==='home'&&D.length) home(); });
+var topLevel=true; try{ topLevel=window.self===window.top; }catch(e){ topLevel=false; }
+if('serviceWorker' in navigator && location.protocol!=='file:' && topLevel){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 var qEl=document.getElementById('q'), qT=null;
 qEl.addEventListener('input',function(){ clearTimeout(qT); qT=setTimeout(function(){ if(qEl.value.trim().length>=2){ cur=null; searchPage(qEl.value); } else onRoute(); },180); });
 qEl.addEventListener('keydown',function(e){ if(e.key==='Escape'){ qEl.value=''; onRoute(); } });
 
 Promise.all([fetch('data.json').then(function(r){return r.json();}), fetch('book.json').then(function(r){return r.json();})]).then(function(x){
   D=x[0]; BOOK=x[1]; TITLES=BOOK.ws.map(function(w){return w.title;});
+  GROUPS=BOOK.groups; U=BOOK.unit; NWS=BOOK.ws.length; KEY=BOOK.key; loadS();
+  qEl.placeholder='Search '+D.length+' statements';
+  document.getElementById('footR').textContent=BOOK.footer;
+  side.setAttribute('aria-label',U+'s');
+  document.getElementById('topnav').innerHTML=BOOK.nav.map(function(x){ return '<a href="#'+x[1]+'" data-nav="'+x[1]+'">'+esc(x[0])+'</a>'; }).join('');
   D.forEach(function(s,i){ s.i=i; (byWs[s.ws]=byWs[s.ws]||[]).push(s); });
   splitFront(); onRoute();
 }).catch(function(){ view.innerHTML='<p class="muted" style="padding:40px 0">The workbook could not load. Reload the page to try again.</p>'; });

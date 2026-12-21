@@ -1,0 +1,35 @@
+{
+  "name": "NLP Meta Model workbook · Dr. Siva Sankar Yellampalli",
+  "short_name": "MM Workbook",
+  "description": "Practice sentences with answer keys, filter profiles and a reading of the speaker's state for every statement.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#1F3B2D",
+  "lang": "en-IN",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
